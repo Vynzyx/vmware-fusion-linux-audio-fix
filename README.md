@@ -1,3 +1,11 @@
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/banner-dark-still.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/banner-light-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img src="assets/banner-light.svg" width="100%" alt="Fusion Audio Fix">
+</picture>
+
 # VMware Fusion Linux guest audio dropouts
 
 Audio in a Linux guest on VMware Fusion (Apple Silicon) stutters and cuts out
@@ -63,7 +71,7 @@ Before the fix the same measurement gives 13 to 14 tear-downs per 20 seconds.
   clock quantum 2048, max quantum 8192.
 - `~/.config/systemd/user/*.service.d/rt.conf` with `LimitRTPRIO=95`,
   `LimitNICE=20`, `LimitMEMLOCK=infinity`.
-- `/etc/security/limits.d/95-pipewire.conf` and membership of the `audio`
+- `/etc/security/limits.d/95-pipewire-limits.conf` and membership of the `audio`
   group.
 
 ## Caveats
@@ -91,6 +99,8 @@ Before the fix the same measurement gives 13 to 14 tear-downs per 20 seconds.
 ```bash
 ./uninstall.sh
 ```
+
+This keeps the realtime limits file and `audio` group membership. Pass `--all` to remove those too.
 
 ## License
 
